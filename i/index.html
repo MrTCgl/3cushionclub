@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Cushion Club: an invitation to play</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="3 Cushion Club: let's play three-cushion billiards">
+<meta property="og:description" content="Tap to open the game and play a friendly match.">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: linear-gradient(#0c231c, #111625); color: #f0e4cc; font-family: Georgia, serif; text-align: center; }
+  main { padding: 24px; max-width: 420px; }
+  h1 { font-weight: 500; font-size: 30px; margin: 0 0 8px; }
+  p { font-family: system-ui, sans-serif; font-size: 15px; opacity: .85; line-height: 1.5; }
+  a.btn { display: block; margin: 14px auto 0; padding: 13px 18px; border-radius: 26px; text-decoration: none;
+          font-family: system-ui, sans-serif; font-size: 16px; }
+  .primary { background: #b8924a; color: #1b140a; }
+  .secondary { border: 1px solid #b8924a; color: #f0e4cc; }
+</style>
+</head>
+<body>
+<main>
+  <h1>3 Cushion Club</h1>
+  <p id="msg">A friend invited you to a three-cushion billiards match.</p>
+  <a class="btn primary" id="open" href="#">Open the game</a>
+  <a class="btn secondary" id="store" href="#">Get it on Google Play</a>
+</main>
+<script>
+  (function () {
+    var pkg = "com.mrtcgl.threecushionclub";
+    var m = /[?&]c=([A-Za-z0-9]{6})(?:&|$)/.exec(location.search);
+    var code = m ? m[1].toUpperCase() : "";
+    var referrer = "utm_source=invite&utm_medium=app&utm_campaign=friend" + (code ? "&tcc_code=" + code : "");
+    var store = "https://play.google.com/store/apps/details?id=" + pkg + "&referrer=" + encodeURIComponent(referrer);
+    document.getElementById("store").href = store;
+    var android = /Android/i.test(navigator.userAgent);
+    if (!android) {
+      document.getElementById("open").style.display = "none";
+      document.getElementById("msg").textContent = "Open this link on your Android phone to join the match.";
+      return;
+    }
+    var intent = "intent://join?c=" + code + "#Intent;scheme=tcc3c;package=" + pkg +
+                 ";S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+    document.getElementById("open").href = intent;
+    setTimeout(function () { location.href = intent; }, 300);
+  })();
+</script>
+</body>
+</html>
